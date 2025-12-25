@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Dani ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Brush+Script+MT&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    position: relative;
+    background: linear-gradient(135deg, #f5c6d6 0%, #e8b4c8 100%);
+    transition: opacity 1.2s ease;
+}
+
+/* ❄️ Snow */
+.snowflake {
+    position: absolute;
+    top: -10px;
+    color: white;
+    font-size: 1em;
+    opacity: 0.7;
+    animation: fall linear infinite;
+    text-shadow: 0 0 5px rgba(255,255,255,0.8);
+    z-index: 1;
+}
+
+@keyframes fall {
+    from { top: -10%; }
+    to { top: 110%; opacity: 0.2; }
+}
+
+/* Layout */
+.container {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.message {
+    font-family: 'Caveat', cursive;
+    font-size: 2.5em;
+    color: #d14d72;
+    margin-bottom: 30px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.envelope-wrapper {
+    position: relative;
+    width: 500px;
+    height: 500px;
+    cursor: pointer;
+    perspective: 1000px;
+    transition: transform 0.3s ease;
+}
+
+.envelope-wrapper:hover {
+    transform: translateY(-10px);
+}
+
+/* Shadow */
+.envelope-shadow {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 400px;
+    height: 40px;
+    background: radial-gradient(ellipse, rgba(0,0,0,0.3), transparent 70%);
+    border-radius: 50%;
+}
+
+/* Envelope */
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.envelope-body {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    height: 280px;
+    background: linear-gradient(135deg, #fff5f0, #ffe8e0);
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+
+.envelope-flap-back {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #f5d4c8, #e8c4b8);
+    clip-path: polygon(0 0, 50% 45%, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Top flap */
+.envelope-top-flap {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) translateY(-140px);
+    width: 400px;
+    height: 140px;
+    clip-path: polygon(0 100%, 50% 0, 100% 100%);
+    transform-origin: bottom;
+    transition: transform 0.8s cubic-bezier(0.68,-0.55,0.265,1.55);
+    z-index: 6;
+}
+
+.envelope-wrapper.opening .envelope-top-flap {
+    transform: translate(-50%, -50%) translateY(-140px) rotateX(180deg);
+}
+
+/* Heart seal */
+.heart-seal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, calc(-50% - 80px));
+    width: 50px;
+    height: 50px;
+    background: #e63946;
+    border-radius: 50%;
+    z-index: 7;
+    animation: pulse 2s infinite;
+}
+
+.heart-seal::before {
+    content: "❤️";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8em;
+}
+
+.envelope-wrapper.opening .heart-seal {
+    opacity: 0;
+    animation: none;
+}
+
+/* Letter */
+.letter {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) translateY(100%);
+    width: 300px;
+    height: 200px;
+    background: linear-gradient(135deg, #fffef0, #fffce8);
+    border-radius: 5px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    transition: transform 1s cubic-bezier(0.68,-0.55,0.265,1.55);
+    opacity: 0;
+    padding: 20px;
+}
+
+.envelope-wrapper.opening .letter {
+    transform: translate(-50%, -50%) translateY(-60%);
+    opacity: 1;
+}
+
+.letter-text {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 2em;
+    color: #1a535c;
+    text-align: center;
+}
+
+/* Mobile hint */
+.tap-hint {
+    display: none;
+    margin-top: 20px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.4em;
+    color: #d14d72;
+    animation: pulse 2s infinite;
+}
+
+@media (max-width: 768px) {
+    .envelope-wrapper { width: 350px; height: 400px; }
+    .tap-hint { display: block; }
+}
+
+@keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* ✨ Sparkles */
+@keyframes sparkle {
+    0% { transform: scale(0.4); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: scale(1.6) translateY(-40px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="message">Click and pull to open &lt;3</div>
+
+    <div class="envelope-wrapper" id="envelope">
+        <div class="envelope-shadow"></div>
+        <div class="envelope">
+            <div class="envelope-body">
+                <div class="envelope-flap-back"></div>
+            </div>
+            <div class="envelope-top-flap"></div>
+            <div class="heart-seal"></div>
+            <div class="letter">
+                <div class="letter-text">Merry<br>Christmas<br>&lt;3</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tap-hint">tap the envelope 💕</div>
+</div>
+
+<script>
+/* ❄️ Snow */
+for (let i = 0; i < 50; i++) {
+    const snow = document.createElement('div');
+    snow.className = 'snowflake';
+    snow.innerHTML = '❄';
+    snow.style.left = Math.random() * 100 + '%';
+    snow.style.animationDuration = (Math.random() * 4 + 4) + 's';
+    snow.style.fontSize = (Math.random() * 1.2 + 0.5) + 'em';
+    document.body.appendChild(snow);
+}
+
+/* ✨ Sparkles */
+function spawnSparkles() {
+    for (let i = 0; i < 18; i++) {
+        const s = document.createElement('div');
+        s.textContent = '✨';
+        s.style.position = 'absolute';
+        s.style.left = (50 + Math.random()*30 - 15) + '%';
+        s.style.top = (50 + Math.random()*30 - 15) + '%';
+        s.style.fontSize = (12 + Math.random()*10) + 'px';
+        s.style.animation = 'sparkle 1.4s ease-out forwards';
+        s.style.zIndex = '20';
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 1400);
+    }
+}
+
+/* 💌 Click logic */
+const envelope = document.getElementById('envelope');
+let isOpen = false;
+let clickLocked = false;
+
+envelope.addEventListener('click', () => {
+    if (isOpen || clickLocked) return;
+    clickLocked = true;
+    isOpen = true;
+
+    envelope.classList.add('opening');
+    spawnSparkles();
+
+    setTimeout(() => {
+        document.body.style.opacity = '0';
+        setTimeout(() => {
+            window.location.href = 'main.html';
+        }, 1200);
+    }, 3200);
+});
+</script>
+
+</body>
+</html>
